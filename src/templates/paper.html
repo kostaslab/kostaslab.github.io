@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block head_extra %}
+{# Google Scholar (Highwire Press) etiketleri — https://scholar.google.com/intl/en/scholar/inclusion.html #}
+<meta name="citation_title" content="{{ p.title }}">
+{% for a in p.authors %}<meta name="citation_author" content="{{ a }}">
+{% endfor %}
+<meta name="citation_publication_date" content="{{ (p.date or p.year) | string | replace('-', '/') }}">
+{% if p.type == 'journal' %}<meta name="citation_journal_title" content="{{ p.venue }}">
+{% elif p.type == 'chapter' %}<meta name="citation_inbook_title" content="{{ p.venue }}">
+{% else %}<meta name="citation_conference_title" content="{{ p.conference or p.venue }}">
+{% endif %}
+{% if p.publisher %}<meta name="citation_publisher" content="{{ p.publisher }}">{% endif %}
+{% if p.firstpage %}<meta name="citation_firstpage" content="{{ p.firstpage }}">{% endif %}
+{% if p.lastpage %}<meta name="citation_lastpage" content="{{ p.lastpage }}">{% endif %}
+{% if p.doi %}<meta name="citation_doi" content="{{ p.doi }}">{% endif %}
+<meta name="citation_language" content="{{ p.language or 'en' }}">
+{% if p.abstract %}<meta name="citation_abstract" content="{{ p.abstract }}">{% endif %}
+{% for k in p.keywords or [] %}<meta name="citation_keywords" content="{{ k }}">
+{% endfor %}
+<meta name="citation_abstract_html_url" content="{{ base }}{{ p.page }}">
+<meta name="citation_pdf_url" content="{{ base }}{{ p.pdf }}">
+{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="{{ url('home') }}">KOSTAS Lab</a> / <a href="{{ url('publications') }}">{{ s('nav_pubs') }}</a></nav>
+    <p class="pub-meta">
+      <span class="tag tag-{{ p.type }}">{{ type_label(p.type) }}</span>
+      <span class="pub-year">{{ p.year }}</span>
+    </p>
+    <h1 class="h1 paper-title">{{ p.title }}</h1>
+    <p class="pub-authors">{{ authors_html(p.authors) }}</p>
+    <p class="pub-venue">{{ p.venue }}, {{ p.year }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap paper-body">
+    {% if p.abstract %}
+    <h2 class="h3">{{ 'Özet' if lang == 'tr' else 'Abstract' }}</h2>
+    <p class="paper-abstract">{{ p.abstract }}</p>
+    {% endif %}
+    {% if p.keywords %}<p class="paper-keywords"><b>{{ 'Anahtar kelimeler' if lang == 'tr' else 'Keywords' }}:</b> {{ p.keywords | join(', ') }}</p>{% endif %}
+    <div class="pub-actions">
+      {% for label, href in p.all_links.items() %}<a class="chip" href="{{ href }}" rel="noopener">{{ label }}</a>{% endfor %}
+      <details class="cite">
+        <summary class="chip">{{ s('cite') }}</summary>
+        <div class="cite-box">
+          <pre><code>{{ p.bibtex }}</code></pre>
+          <button type="button" class="copy-btn" data-copy-label="{{ s('copied') }}">{{ s('copy_bibtex') }}</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

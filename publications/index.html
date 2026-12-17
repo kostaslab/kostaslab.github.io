@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publications · KOSTAS Lab</title>
-<meta name="description" content="15 publications by KOSTAS Lab members on IoT security, Turkish NLP, verbal fluency and indoor positioning, with code, DOIs and BibTeX."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://kostaslab.github.io/publications/">
+<meta name="description" content="16 publications by KOSTAS Lab members on IoT security, Turkish NLP, verbal fluency and indoor positioning, with code, DOIs and BibTeX."><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://kostaslab.github.io/publications/">
 <link rel="alternate" hreflang="en" href="https://kostaslab.github.io/publications/">
 <link rel="alternate" hreflang="tr" href="https://kostaslab.github.io/tr/yayinlar/">
 <link rel="alternate" hreflang="x-default" href="https://kostaslab.github.io/publications/">
@@ -16,13 +16,13 @@
 <meta property="og:site_name" content="KOSTAS Lab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Publications · KOSTAS Lab">
-<meta property="og:description" content="15 publications by KOSTAS Lab members on IoT security, Turkish NLP, verbal fluency and indoor positioning, with code, DOIs and BibTeX."><meta property="og:url" content="https://kostaslab.github.io/publications/">
+<meta property="og:description" content="16 publications by KOSTAS Lab members on IoT security, Turkish NLP, verbal fluency and indoor positioning, with code, DOIs and BibTeX."><meta property="og:url" content="https://kostaslab.github.io/publications/">
 <meta property="og:image" content="https://kostaslab.github.io/assets/img/og-image.png">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Publications · KOSTAS Lab">
-<meta name="twitter:description" content="15 publications by KOSTAS Lab members on IoT security, Turkish NLP, verbal fluency and indoor positioning, with code, DOIs and BibTeX."><meta name="twitter:image" content="https://kostaslab.github.io/assets/img/og-image.png">
+<meta name="twitter:description" content="16 publications by KOSTAS Lab members on IoT security, Turkish NLP, verbal fluency and indoor positioning, with code, DOIs and BibTeX."><meta name="twitter:image" content="https://kostaslab.github.io/assets/img/og-image.png">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
@@ -45,7 +45,7 @@
    },
    "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 15,
+    "numberOfItems": 16,
     "itemListElement": [
      {
       "@type": "ListItem",
@@ -70,13 +70,19 @@
        "datePublished": "2026",
        "isPartOf": {
         "@type": "CreativeWork",
-        "name": "18th International Conference on Security of Information and Networks (SINCONF 2026)"
+        "name": "18th International Conference on Security of Information and Networks (SIN 2026), Istanbul, Türkiye"
        },
-       "url": "https://arxiv.org/abs/2307.08679",
+       "url": "https://doi.org/10.1109/SIN71704.2026.11797131",
        "sourceOrganization": {
         "@type": "Organization",
         "name": "Heriot-Watt University"
-       }
+       },
+       "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1109/SIN71704.2026.11797131"
+       },
+       "sameAs": "https://doi.org/10.1109/SIN71704.2026.11797131"
       }
      },
      {
@@ -96,7 +102,13 @@
         "@type": "CreativeWork",
         "name": "6th International Artificial Intelligence and Data Science Congress (ICADA 2026)"
        },
-       "url": "https://arxiv.org/abs/2304.13894",
+       "url": "https://kostaslab.github.io/publications/kostas2026cnn/",
+       "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://kostaslab.github.io/publications/CNN-based_IoT_Device_Identification_A_Comparative.pdf"
+       },
+       "abstract": "The proliferation of the Internet of Things (IoT) has introduced a massive influx of devices into the market, bringing with them significant security vulnerabilities. In this diverse ecosystem, robust IoT device identification is a critical preventive measure for network security and vulnerability management. This study proposes a deep learning-based method to identify IoT devices using the Aalto dataset. We employ Convolutional Neural Networks (CNN) to classify devices by converting network packet payloads into pseudo-images. Furthermore, we compare the performance of this payload-based approach against a feature-based fingerprinting method. Our results indicate that while the fingerprint-based method is significantly faster (approximately 10x), the payload-based image classification achieves comparable accuracy, highlighting the trade-offs between computational efficiency and data granularity in IoT security.",
        "sourceOrganization": {
         "@type": "Organization",
         "name": "Heriot-Watt University"
@@ -124,7 +136,13 @@
         "@type": "CreativeWork",
         "name": "6th International Artificial Intelligence and Data Science Congress (ICADA 2026)"
        },
-       "url": "https://arxiv.org/abs/2603.09996"
+       "url": "https://kostaslab.github.io/publications/yilmaz2026silly/",
+       "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://kostaslab.github.io/publications/There_Are_No_Silly_Questions.pdf"
+       },
+       "abstract": "The integration of large language models (LLMs) into educational processes introduces significant constraints regarding data privacy and reliability, particularly in pedagogically vulnerable contexts like Turkish education as a heritage language. This study aims to systematically evaluate the robustness and pedagogical safety of locally deployable, offline LLMs within the context of Turkish heritage language education. To this end, a Turkish Anomaly Suite (TAS) consisting of 10 original edge-case scenarios was developed to assess models' capacities for epistemic resistance, logical consistency and pedagogical safety. Experiments conducted on 14 different models ranging from 270M to 32B parameters reveal that anomaly resistance is not solely dependent on model scale, and that sycophancy bias can pose pedagogical risks even in large-scale models. The findings indicate that reasoning-oriented models in the 8B–14B parameter range represent the most balanced segment in terms of cost–safety trade-off for language learners."
       }
      },
      {
@@ -132,8 +150,8 @@
       "position": 4,
       "item": {
        "@type": "ScholarlyArticle",
-       "headline": "Measuring Logical Reasoning in Turkish Offline Language Models via Fallacy Detection",
-       "name": "Measuring Logical Reasoning in Turkish Offline Language Models via Fallacy Detection",
+       "headline": "Measuring Logical Reasoning in a Turkish Offline Language Model via Fallacy Detection: A Case Study with Minis",
+       "name": "Measuring Logical Reasoning in a Turkish Offline Language Model via Fallacy Detection: A Case Study with Ministral-3-14B-Reasoning",
        "author": [
         {
          "@type": "Person",
@@ -156,12 +174,57 @@
         "@type": "CreativeWork",
         "name": "6th International Artificial Intelligence and Data Science Congress (ICADA 2026)"
        },
-       "url": "https://www.researchgate.net/profile/Kahraman-Kostas/publication/401344591_Measuring_Logical_Reasoning_in_Turkish_Offline_Language_Models_via_Fallacy_Detection"
+       "url": "https://kostaslab.github.io/publications/canci2026fallacy/",
+       "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://kostaslab.github.io/publications/Measuring-Logical-Reasoning-in-a-Turkish-Offline.pdf"
+       },
+       "abstract": "Logical fallacies are fundamental elements that cause the spread of disinformation and erroneous inferences within the digital information ecosystem. The ability of Large Language Models (LLMs) to detect these fallacies has become a critical benchmarking area for measuring the reasoning capacity of artificial intelligence. This study analyzes the performance of a specific local language model, Ministral-3-14B-Reasoning, in detecting and classifying Turkish fallacies using an approach that prioritizes data security. Within the scope of the study, an original Turkish dataset was developed consisting of more than 1000 examples, including five basic fallacy types (False Causality, Appeal to Authority, False Dilemma, Hasty Generalization, and Slippery Slope) and \"contrast pairs\" that are structurally similar to these fallacies but logically valid. Experimental results show that models exhibit limited reasoning in \"Blind\" scenarios where fallacy definitions are not provided (Accuracy: 0.611-0.640); however, when structured knowledge support is provided (Informed), success reaches 88.5% and the Cohen's Kappa value rises to a high level of 0.770. The findings demonstrate that local models have high potential in Turkish logical auditing processes and suggest that knowledge-augmented prompting can encourage System 2-like reasoning. As a single-model case study, findings provide a baseline for future multi-architecture comparisons."
       }
      },
      {
       "@type": "ListItem",
       "position": 5,
+      "item": {
+       "@type": "ScholarlyArticle",
+       "headline": "Ülkem Yanımda Platformunun Öğrencilerin Söz Varlığı Gelişimine Etkisi: Veli Görüşleri",
+       "name": "Ülkem Yanımda Platformunun Öğrencilerin Söz Varlığı Gelişimine Etkisi: Veli Görüşleri",
+       "author": [
+        {
+         "@type": "Person",
+         "name": "İnanç Feridun Çancı"
+        },
+        {
+         "@type": "Person",
+         "name": "Yasin Kırıştıoğlu"
+        },
+        {
+         "@type": "Person",
+         "name": "Zeynep Gizem Şahbaz"
+        },
+        {
+         "@id": "https://kostaslab.github.io/people/kahraman-kostas/#person"
+        }
+       ],
+       "datePublished": "2026",
+       "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "Türkçe ve Dil Eğitiminde İyi Uygulamalar Konferansı (TTKB), İstanbul, ss. 317–326"
+       },
+       "url": "https://kostaslab.github.io/publications/canci2026ulkem/",
+       "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://kostaslab.github.io/publications/UlkemYanimdaSozVarligiVeliGorusleri2.pdf"
+       },
+       "abstract": "Küreselleşen dünyada, yurt dışında yaşayan Türk çocuklarının miras dili becerilerinin geliştirilmesi ve kültürel aidiyetlerinin sürdürülmesi giderek önem kazanan bir eğitim politikası hâline gelmiştir. Bu ihtiyaçtan doğan \"Ülkem Yanımda\" platformu, Millî Eğitim Bakanlığı Yükseköğretim ve Yurt Dışı Eğitim Genel Müdürlüğü koordinasyonunda, yurt dışındaki Türk çocuklarına yönelik çevrim içi Türkçe ve Türk kültürü dersleri sunmaktadır. Bu çalışmanın amacı 2023-2026 yılları arasında \"Ülkem Yanımda\" dijital eğitim platformuna katılan öğrencilerin velilerine uygulanan yıllık memnuniyet anketlerini analiz ederek platformun öğrencilerin Türkçe söz varlığını geliştirmedeki rolünü veli perspektifinden değerlendirmektir. Araştırma, nitel araştırma desenlerinden doküman analizi yöntemiyle yürütülmüştür. Araştırmanın veri kaynağını \"Ülkem Yanımda\" platformu kapsamında 2023-2024, 2024-2025 ve 2025-2026 eğitim öğretim yıllarında velilere uygulanan yıllık memnuniyet anketleri oluşturmaktadır. Anketlerde yer alan açık uçlu sorular ile derecelendirme ölçekli soruların yanıtları \"söz varlığı\" teması çerçevesinde incelenmiştir. Elde edilen nitel veriler içerik analizi tekniğiyle çözümlenmiş, veli görüşleri kodlanarak temalar oluşturulmuş ve bulgular yorumlanmıştır. Nicel veriler ise betimsel istatistiklerle özetlenmiş ve nitel bulguları desteklemek amacıyla tablolaştırılmıştır. Araştırmanın platformda kullanılan öğretim materyallerinin, etkinliklerin ve yöntemlerin söz varlığını zenginleştirmedeki etkililiğini göstermesi ve benzer uzaktan eğitim projelerine veri kaynağı oluşturması beklenmektedir.",
+       "inLanguage": "tr"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "Smart Nanocarriers and AI-Driven Release Systems for Targeted Antibiotic Delivery",
@@ -199,7 +262,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 6,
+      "position": 7,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "Artificial Intelligence-Assisted Design and Optimization of Bio-Nanocomposites for Biomedical and Environmenta",
@@ -237,7 +300,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 7,
+      "position": 8,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "Artificial Intelligence Nanocomposite Synergy for Next-Generation Fuel Desulfurization",
@@ -275,7 +338,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "GeMID: Generalizable Models for IoT Device Identification",
@@ -316,7 +379,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 9,
+      "position": 10,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "IoTGeM: Generalisable Models for Behaviour-Based IoT Attack Detection",
@@ -354,7 +417,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 10,
+      "position": 11,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "Individual Packet Features are a Risk to Model Generalisation in ML-Based Intrusion Detection",
@@ -386,7 +449,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 11,
+      "position": 12,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "Graph-Based Floor Separation Using Node Embeddings and Clustering of WiFi Trajectories",
@@ -412,7 +475,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 12,
+      "position": 13,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "Semantic verbal fluency in native speakers of Turkish: A systematic review of category use, scoring metrics an",
@@ -453,7 +516,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 13,
+      "position": 14,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "Multi-User Smart Speakers – A Narrative Review of Concerns and Problematic Interactions",
@@ -495,7 +558,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 14,
+      "position": 15,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "IoTDevID: A Behavior-Based Device Identification Method for the IoT",
@@ -533,7 +596,7 @@
      },
      {
       "@type": "ListItem",
-      "position": 15,
+      "position": 16,
       "item": {
        "@type": "ScholarlyArticle",
        "headline": "WiFi Based Distance Estimation Using Supervised Machine Learning",
@@ -648,7 +711,7 @@
         <legend>Done at</legend>
         <label><input type="radio" name="origin" value="" checked> All</label>
 <label><input type="radio" name="origin" value="hw"> Heriot-Watt University</label><label><input type="radio" name="origin" value="ed"> University of Edinburgh</label><label><input type="radio" name="origin" value="huawei"> Huawei UK R&amp;D</label><label><input type="radio" name="origin" value="collab"> External collaboration</label><label><input type="radio" name="origin" value="lab"> KOSTAS Lab</label>      </fieldset>
-      <p class="count" aria-live="polite" data-template="Showing {n} of {total}" data-total="15">Showing 15 of 15</p>
+      <p class="count" aria-live="polite" data-template="Showing {n} of {total}" data-total="16">Showing 16 of 16</p>
     </form>
 
     <div class="pub-years">
@@ -660,19 +723,20 @@
     <span class="tag tag-conference">Conference paper</span>
     <span class="origin origin-hw" title="Where the work was done">Heriot-Watt University</span>
   </p>
-  <h3 class="pub-title"><a href="https://arxiv.org/abs/2307.08679" rel="noopener">Externally Validating the IoTDevID Device Identification Methodology</a></h3>
+  <h3 class="pub-title"><a href="https://doi.org/10.1109/SIN71704.2026.11797131" rel="noopener">Externally Validating the IoTDevID Device Identification Methodology</a></h3>
   <p class="pub-authors"><a class="me" href="/people/kahraman-kostas/">Kahraman Kostas</a>, Mike Just, Michael A. Lones</p>
-  <p class="pub-venue">18th International Conference on Security of Information and Networks (SINCONF 2026), 2026</p>
+  <p class="pub-venue">18th International Conference on Security of Information and Networks (SIN 2026), Istanbul, Türkiye, 2026</p>
   <div class="pub-actions">
-<a class="chip" href="https://arxiv.org/abs/2307.08679" rel="noopener">arXiv</a><a class="chip" href="https://github.com/kahramankostas/IoTDevID-CIC" rel="noopener">Code</a>    <details class="cite">
+<a class="chip" href="https://doi.org/10.1109/SIN71704.2026.11797131" rel="noopener">DOI</a><a class="chip" href="https://ieeexplore.ieee.org/document/11797131" rel="noopener">IEEE Xplore</a><a class="chip" href="https://arxiv.org/abs/2307.08679" rel="noopener">arXiv</a><a class="chip" href="https://github.com/kahramankostas/IoTDevID-CIC" rel="noopener">Code</a>    <details class="cite">
       <summary class="chip">Cite</summary>
       <div class="cite-box">
         <pre><code>@inproceedings{kostas2026validating,
   title = {{Externally Validating the IoTDevID Device Identification Methodology}},
   author = {Kahraman Kostas and Mike Just and Michael A. Lones},
-  booktitle = {18th International Conference on Security of Information and Networks (SINCONF 2026)},
+  booktitle = {18th International Conference on Security of Information and Networks (SIN 2026), Istanbul, Türkiye},
   year = {2026},
-  url = {https://arxiv.org/abs/2307.08679}
+  publisher = {IEEE},
+  doi = {10.1109/SIN71704.2026.11797131}
 }</code></pre>
         <button type="button" class="copy-btn" data-copy-label="Copied">Copy BibTeX</button>
       </div>
@@ -684,11 +748,11 @@
     <span class="tag tag-conference">Conference paper</span>
     <span class="origin origin-hw" title="Where the work was done">Heriot-Watt University</span>
   </p>
-  <h3 class="pub-title"><a href="https://arxiv.org/abs/2304.13894" rel="noopener">CNN-based IoT Device Identification: A Comparative Study on Payload vs. Fingerprint</a></h3>
+  <h3 class="pub-title"><a href="/publications/kostas2026cnn/" rel="noopener">CNN-based IoT Device Identification: A Comparative Study on Payload vs. Fingerprint</a></h3>
   <p class="pub-authors"><a class="me" href="/people/kahraman-kostas/">Kahraman Kostas</a></p>
   <p class="pub-venue">6th International Artificial Intelligence and Data Science Congress (ICADA 2026), 2026</p>
   <div class="pub-actions">
-<a class="chip" href="https://arxiv.org/abs/2304.13894" rel="noopener">arXiv</a><a class="chip" href="https://github.com/kahramankostas/CNN-based-IoT-Device-Identification" rel="noopener">Code</a><a class="chip" href="https://kahramankostas.github.io/presentation/7.pdf" rel="noopener">Slides</a>    <details class="cite">
+<a class="chip" href="/publications/CNN-based_IoT_Device_Identification_A_Comparative.pdf" rel="noopener">PDF</a><a class="chip" href="https://arxiv.org/abs/2304.13894" rel="noopener">arXiv</a><a class="chip" href="https://github.com/kahramankostas/CNN-based-IoT-Device-Identification" rel="noopener">Code</a><a class="chip" href="https://kahramankostas.github.io/presentation/7.pdf" rel="noopener">Slides</a>    <details class="cite">
       <summary class="chip">Cite</summary>
       <div class="cite-box">
         <pre><code>@inproceedings{kostas2026cnn,
@@ -696,7 +760,7 @@
   author = {Kahraman Kostas},
   booktitle = {6th International Artificial Intelligence and Data Science Congress (ICADA 2026)},
   year = {2026},
-  url = {https://arxiv.org/abs/2304.13894}
+  url = {https://kostaslab.github.io/publications/kostas2026cnn/}
 }</code></pre>
         <button type="button" class="copy-btn" data-copy-label="Copied">Copy BibTeX</button>
       </div>
@@ -708,11 +772,11 @@
     <span class="tag tag-conference">Conference paper</span>
     <span class="origin origin-collab" title="Where the work was done">External collaboration</span>
   </p>
-  <h3 class="pub-title"><a href="https://arxiv.org/abs/2603.09996" rel="noopener">There Are No Silly Questions: Evaluation of Offline LLM Capabilities from a Turkish Perspective</a></h3>
+  <h3 class="pub-title"><a href="/publications/yilmaz2026silly/" rel="noopener">There Are No Silly Questions: Evaluation of Offline LLM Capabilities from a Turkish Perspective</a></h3>
   <p class="pub-authors">Edibe Yılmaz, <a class="me" href="/people/kahraman-kostas/">Kahraman Kostas</a></p>
   <p class="pub-venue">6th International Artificial Intelligence and Data Science Congress (ICADA 2026), 2026</p>
   <div class="pub-actions">
-<a class="chip" href="https://arxiv.org/abs/2603.09996" rel="noopener">arXiv</a><a class="chip" href="https://github.com/edibeselvi/SillyQuestions/" rel="noopener">Code</a><a class="chip" href="https://kahramankostas.github.io/presentation/15.pdf" rel="noopener">Slides</a>    <details class="cite">
+<a class="chip" href="/publications/There_Are_No_Silly_Questions.pdf" rel="noopener">PDF</a><a class="chip" href="https://arxiv.org/abs/2603.09996" rel="noopener">arXiv</a><a class="chip" href="https://github.com/edibeselvi/SillyQuestions/" rel="noopener">Code</a><a class="chip" href="https://kahramankostas.github.io/presentation/15.pdf" rel="noopener">Slides</a>    <details class="cite">
       <summary class="chip">Cite</summary>
       <div class="cite-box">
         <pre><code>@inproceedings{yilmaz2026silly,
@@ -720,7 +784,7 @@
   author = {Edibe Yılmaz and Kahraman Kostas},
   booktitle = {6th International Artificial Intelligence and Data Science Congress (ICADA 2026)},
   year = {2026},
-  url = {https://arxiv.org/abs/2603.09996}
+  url = {https://kostaslab.github.io/publications/yilmaz2026silly/}
 }</code></pre>
         <button type="button" class="copy-btn" data-copy-label="Copied">Copy BibTeX</button>
       </div>
@@ -732,19 +796,45 @@
     <span class="tag tag-conference">Conference paper</span>
     <span class="origin origin-collab" title="Where the work was done">External collaboration</span>
   </p>
-  <h3 class="pub-title"><a href="https://www.researchgate.net/profile/Kahraman-Kostas/publication/401344591_Measuring_Logical_Reasoning_in_Turkish_Offline_Language_Models_via_Fallacy_Detection" rel="noopener">Measuring Logical Reasoning in Turkish Offline Language Models via Fallacy Detection</a></h3>
+  <h3 class="pub-title"><a href="/publications/canci2026fallacy/" rel="noopener">Measuring Logical Reasoning in a Turkish Offline Language Model via Fallacy Detection: A Case Study with Ministral-3-14B-Reasoning</a></h3>
   <p class="pub-authors">İnanç Feridun Canci, Zeynep Gizem Emir Shahbazov, Edibe Yılmaz, <a class="me" href="/people/kahraman-kostas/">Kahraman Kostas</a></p>
   <p class="pub-venue">6th International Artificial Intelligence and Data Science Congress (ICADA 2026), 2026</p>
   <div class="pub-actions">
-<a class="chip" href="https://www.researchgate.net/profile/Kahraman-Kostas/publication/401344591_Measuring_Logical_Reasoning_in_Turkish_Offline_Language_Models_via_Fallacy_Detection" rel="noopener">PDF</a><a class="chip" href="https://github.com/kahramankostas/TRfallacy/" rel="noopener">Code</a><a class="chip" href="https://kahramankostas.github.io/presentation/40.pdf" rel="noopener">Slides</a>    <details class="cite">
+<a class="chip" href="/publications/Measuring-Logical-Reasoning-in-a-Turkish-Offline.pdf" rel="noopener">PDF</a><a class="chip" href="https://www.researchgate.net/profile/Kahraman-Kostas/publication/401344591_Measuring_Logical_Reasoning_in_Turkish_Offline_Language_Models_via_Fallacy_Detection" rel="noopener">ResearchGate</a><a class="chip" href="https://github.com/kahramankostas/TRfallacy/" rel="noopener">Code</a><a class="chip" href="https://kahramankostas.github.io/presentation/40.pdf" rel="noopener">Slides</a>    <details class="cite">
       <summary class="chip">Cite</summary>
       <div class="cite-box">
         <pre><code>@inproceedings{canci2026fallacy,
-  title = {{Measuring Logical Reasoning in Turkish Offline Language Models via Fallacy Detection}},
+  title = {{Measuring Logical Reasoning in a Turkish Offline Language Model via Fallacy Detection: A Case Study with Ministral-3-14B-Reasoning}},
   author = {İnanç Feridun Canci and Zeynep Gizem Emir Shahbazov and Edibe Yılmaz and Kahraman Kostas},
   booktitle = {6th International Artificial Intelligence and Data Science Congress (ICADA 2026)},
   year = {2026},
-  url = {https://www.researchgate.net/profile/Kahraman-Kostas/publication/401344591_Measuring_Logical_Reasoning_in_Turkish_Offline_Language_Models_via_Fallacy_Detection}
+  url = {https://kostaslab.github.io/publications/canci2026fallacy/}
+}</code></pre>
+        <button type="button" class="copy-btn" data-copy-label="Copied">Copy BibTeX</button>
+      </div>
+    </details>
+  </div>
+</li>
+<li class="pub" id="canci2026ulkem" data-year="2026" data-type="conference" data-members="kahraman" data-topics="" data-origin="collab">
+  <p class="pub-meta">
+    <span class="tag tag-conference">Conference paper</span>
+    <span class="origin origin-collab" title="Where the work was done">External collaboration</span>
+  </p>
+  <h3 class="pub-title"><a href="/publications/canci2026ulkem/" rel="noopener">Ülkem Yanımda Platformunun Öğrencilerin Söz Varlığı Gelişimine Etkisi: Veli Görüşleri</a></h3>
+  <p class="pub-authors">İnanç Feridun Çancı, Yasin Kırıştıoğlu, Zeynep Gizem Şahbaz, <a class="me" href="/people/kahraman-kostas/">Kahraman Koştaş</a></p>
+  <p class="pub-venue">Türkçe ve Dil Eğitiminde İyi Uygulamalar Konferansı (TTKB), İstanbul, ss. 317–326, 2026</p>
+  <div class="pub-actions">
+<a class="chip" href="/publications/UlkemYanimdaSozVarligiVeliGorusleri2.pdf" rel="noopener">PDF</a><a class="chip" href="https://www.researchgate.net/publication/419435989_Ulkem_Yanimda_Platformunun_Ogrencilerin_Soz_Varligi_Gelisimine_Etkisi_Veli_Gorusleri" rel="noopener">ResearchGate</a>    <details class="cite">
+      <summary class="chip">Cite</summary>
+      <div class="cite-box">
+        <pre><code>@inproceedings{canci2026ulkem,
+  title = {{Ülkem Yanımda Platformunun Öğrencilerin Söz Varlığı Gelişimine Etkisi: Veli Görüşleri}},
+  author = {İnanç Feridun Çancı and Yasin Kırıştıoğlu and Zeynep Gizem Şahbaz and Kahraman Koştaş},
+  booktitle = {Türkçe ve Dil Eğitiminde İyi Uygulamalar Konferansı (TTKB), İstanbul, ss. 317–326},
+  year = {2026},
+  pages = {317--326},
+  publisher = {Talim ve Terbiye Kurulu Başkanlığı},
+  url = {https://kostaslab.github.io/publications/canci2026ulkem/}
 }</code></pre>
         <button type="button" class="copy-btn" data-copy-label="Copied">Copy BibTeX</button>
       </div>

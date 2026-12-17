@@ -7,7 +7,7 @@
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if noindex %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
 <link rel="canonical" href="{{ canonical }}">
-{% if not noindex %}
+{% if not noindex and not single_lang %}
 {% for l, href in alternates.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ href }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ alternates.en }}">
 {% endif %}
@@ -37,6 +37,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+{% block head_extra %}{% endblock %}
 {% if ld %}<script type="application/ld+json">{{ json(ld) }}</script>{% endif %}
 </head>
 <body class="page-{{ page_id.split(':')[0] }}">
@@ -55,7 +56,7 @@
       <a href="{{ url('home') }}#projects">{{ s('nav_projects') }}</a>
       <a href="{{ url('home') }}#news">{{ s('nav_news') }}</a>
       <a href="{{ url('home') }}#contact">{{ s('nav_contact') }}</a>
-      <a class="lang" href="{{ alternates[other_lang] | replace(base, '') }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{{ s('lang_switch_label') }}">{{ s('lang_switch') }}</a>
+      <a class="lang" href="{{ url('publications', other_lang) if single_lang else alternates[other_lang] | replace(base, '') }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{{ s('lang_switch_label') }}">{{ s('lang_switch') }}</a>
     </nav>
   </div>
 </header>
@@ -74,7 +75,7 @@
     <ul class="footer-links">
       {% for p in people %}<li><a href="{{ url('person:' ~ p.id) }}">{{ p.honorific }} {{ t(p.name) }}</a></li>{% endfor %}
       <li><a href="{{ url('publications') }}">{{ s('nav_pubs') }}</a></li>
-      <li><a href="{{ alternates[other_lang] | replace(base, '') }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}">{{ s('lang_switch') }}</a></li>
+      <li><a href="{{ url('publications', other_lang) if single_lang else alternates[other_lang] | replace(base, '') }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}">{{ s('lang_switch') }}</a></li>
     </ul>
     <p class="copy">© {{ site.founded }}{% if year > site.founded %}–{{ year }}{% endif %} KOSTAS Lab</p>
   </div>

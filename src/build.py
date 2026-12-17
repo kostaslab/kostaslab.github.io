@@ -79,6 +79,11 @@ ROUTES = {
     "home": {"en": "/", "tr": "/tr/"},
     "publications": {"en": "/publications/", "tr": "/tr/yayinlar/"},
 }
+for p in pubs:
+    if p.get("pdf"):
+        # Tek dilli makale sayfası (Google Scholar her makale için tek bir URL ister)
+        p["page"] = f"/publications/{p['id']}/"
+        ROUTES[f"paper:{p['id']}"] = {"en": p["page"], "tr": p["page"]}
 for p in people:
     ROUTES[f"person:{p['id']}"] = {"en": f"/people/{p['slug']}/", "tr": f"/tr/ekip/{p['slug']}/"}
 
@@ -118,22 +123,32 @@ def bibtex(p):
         (venue_key, p["venue"]),
         ("year", str(p["year"])),
     ]
+    if p.get("firstpage") and p.get("lastpage"):
+        fields.append(("pages", f"{p['firstpage']}--{p['lastpage']}"))
+    if p.get("publisher"):
+        fields.append(("publisher", p["publisher"]))
     if p.get("doi"):
         fields.append(("doi", p["doi"]))
+    elif p.get("page"):
+        fields.append(("url", BASE_URL + p["page"]))
     elif p.get("links"):
         fields.append(("url", next(iter(p["links"].values()))))
     body = ",\n".join(f"  {k} = {{{v}}}" for k, v in fields)
     return f"@{kind}{{{p['id']},\n{body}\n}}"
 
 
+BASE_URL = site["url"].rstrip("/")
+
 for p in pubs:
     p["bibtex"] = bibtex(p)
     links = {}
+    if p.get("pdf"):
+        links["PDF"] = p["pdf"]
     if p.get("doi"):
         links["DOI"] = f"https://doi.org/{p['doi']}"
     links.update(p.get("links") or {})
     p["all_links"] = links
-    p["url"] = links.get("DOI") or next(iter(links.values()), None)
+    p["url"] = p.get("page") or links.get("DOI") or next(iter(links.values()), None)
 
 pubs.sort(key=lambda p: (-p["year"], TYPE_ORDER.index(p["type"])))
 
@@ -264,7 +279,13 @@ def article_ld(p):
         "isPartOf": {"@type": "Periodical" if p["type"] == "journal" else "CreativeWork", "name": p["venue"]},
     }
     if p.get("url"):
-        d["url"] = p["url"]
+        d["url"] = BASE + p["url"] if p["url"].startswith("/") else p["url"]
+    if p.get("pdf"):
+        d["encoding"] = {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": BASE + p["pdf"]}
+    if p.get("abstract"):
+        d["abstract"] = p["abstract"]
+    if p.get("language"):
+        d["inLanguage"] = p["language"]
     org = site["origins"].get(p.get("origin"), {})
     if org.get("org"):
         d["sourceOrganization"] = {"@type": "Organization", "name": org["org"]}
@@ -310,8 +331,16 @@ def breadcrumbs(lang, items):
 
 # ---------------------------------------------------------------- build
 def clean():
+    """Remove generated HTML. Other files (e.g. PDFs in /publications/) are kept."""
     for d in ["tr", "people", "publications"]:
-        shutil.rmtree(ROOT / d, ignore_errors=True)
+        root = ROOT / d
+        if not root.exists():
+            continue
+        for f in root.rglob("*.html"):
+            f.unlink()
+        for sub in sorted((x for x in root.rglob("*") if x.is_dir()), key=lambda x: -len(x.parts)):
+            if not any(sub.iterdir()):
+                sub.rmdir()
 
 
 def build():
@@ -371,6 +400,24 @@ def build():
                            og_image=f"/assets/img/{p['slug']}.jpg", og_type="profile")
             write(ROUTES[pid][lang], env.get_template("person.html").render(**ctx))
 
+    # Paper pages (one per hosted PDF, with Google Scholar / Highwire citation_* tags)
+    for p in pubs:
+        if not p.get("page"):
+            continue
+        lang = p.get("language", "en")
+        lang = lang if lang in LANGS else "en"
+        pid = "paper:" + p["id"]
+        ld = graph(
+            dict(article_ld(p), **{"@id": BASE + p["page"] + "#article", "mainEntityOfPage": BASE + p["page"]}),
+            breadcrumbs(lang, [(STR["nav_home"][lang], ROUTES["home"][lang]),
+                               (STR["nav_pubs"][lang], ROUTES["publications"][lang]), (p["title"], p["page"])]),
+        )
+        desc = (p.get("abstract") or p["venue"])
+        desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0] + "…"
+        ctx = make_ctx(lang, pid, title=p["title"], description=desc, ld=ld, p=p, single_lang=True,
+                       og_type="article")
+        write(p["page"], env.get_template("paper.html").render(**ctx))
+
     # 404 (bilingual, outside language tree)
     ctx = make_ctx("en", "home", title="Page not found · KOSTAS Lab", description="", ld=None, noindex=True)
     (ROOT / "404.html").write_text(env.get_template("404.html").render(**ctx), encoding="utf-8")
@@ -379,6 +426,13 @@ def build():
     prio = {"home": "1.0", "publications": "0.8"}
     urls = []
     for pid, langs in ROUTES.items():
+        if pid.startswith("paper:"):
+            urls.append(f"  <url>\n    <loc>{BASE}{langs['en']}</loc>\n    <lastmod>{TODAY}</lastmod>\n"
+                        f"    <priority>0.7</priority>\n  </url>")
+            pdf = next(x["pdf"] for x in pubs if "paper:" + x["id"] == pid)
+            urls.append(f"  <url>\n    <loc>{BASE}{pdf}</loc>\n    <lastmod>{TODAY}</lastmod>\n"
+                        f"    <priority>0.6</priority>\n  </url>")
+            continue
         for l in LANGS:
             alts = "".join(
                 f'\n    <xhtml:link rel="alternate" hreflang="{a}" href="{BASE}{langs[a]}"/>' for a in LANGS
@@ -392,7 +446,8 @@ def build():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-    print(f"Built {len(ROUTES) * len(LANGS)} pages, {len(pubs)} publications.")
+    n_papers = sum(1 for k in ROUTES if k.startswith("paper:"))
+    print(f"Built {(len(ROUTES) - n_papers) * len(LANGS) + n_papers} pages ({n_papers} paper pages), {len(pubs)} publications.")
 
 
 if __name__ == "__main__":

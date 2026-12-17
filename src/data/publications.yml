@@ -4,17 +4,23 @@
 # origin: çalışmanın yapıldığı yer (site.yml → origins). Laboratuvarda yapılan yeni işler için: lab
 # members: laboratuvar üyelerinin kimlikleri (people.yml içindeki id) – filtreleme ve profil sayfaları için
 # links: label → url  (label örnekleri: DOI, arXiv, Code, Slides, PDF, IEEE Xplore)
+# pdf: sitede barındırılan PDF (/publications/ klasörü). Varsa /publications/<id>/ altında Google Scholar
+#      etiketli (citation_*) ayrı bir makale sayfası üretilir. İsteğe bağlı: abstract, date, firstpage, lastpage, language.
 
 - id: kostas2026validating
   title: Externally Validating the IoTDevID Device Identification Methodology
   authors: [Kahraman Kostas, Mike Just, Michael A. Lones]
-  venue: 18th International Conference on Security of Information and Networks (SINCONF 2026)
+  venue: 18th International Conference on Security of Information and Networks (SIN 2026), Istanbul, Türkiye
   year: 2026
+  date: 2026-10-14
+  publisher: IEEE
   type: conference
   origin: hw
   members: [kahraman]
   topics: [iot]
+  doi: 10.1109/SIN71704.2026.11797131
   links:
+    IEEE Xplore: https://ieeexplore.ieee.org/document/11797131
     arXiv: https://arxiv.org/abs/2307.08679
     Code: https://github.com/kahramankostas/IoTDevID-CIC
 
@@ -27,6 +33,9 @@
   origin: hw
   members: [kahraman]
   topics: [iot]
+  date: 2026-04-20
+  pdf: /publications/CNN-based_IoT_Device_Identification_A_Comparative.pdf
+  abstract: "The proliferation of the Internet of Things (IoT) has introduced a massive influx of devices into the market, bringing with them significant security vulnerabilities. In this diverse ecosystem, robust IoT device identification is a critical preventive measure for network security and vulnerability management. This study proposes a deep learning-based method to identify IoT devices using the Aalto dataset. We employ Convolutional Neural Networks (CNN) to classify devices by converting network packet payloads into pseudo-images. Furthermore, we compare the performance of this payload-based approach against a feature-based fingerprinting method. Our results indicate that while the fingerprint-based method is significantly faster (approximately 10x), the payload-based image classification achieves comparable accuracy, highlighting the trade-offs between computational efficiency and data granularity in IoT security."
   links:
     arXiv: https://arxiv.org/abs/2304.13894
     Code: https://github.com/kahramankostas/CNN-based-IoT-Device-Identification
@@ -41,13 +50,16 @@
   origin: collab
   members: [kahraman]
   topics: [nlp]
+  date: 2026-04-20
+  pdf: /publications/There_Are_No_Silly_Questions.pdf
+  abstract: "The integration of large language models (LLMs) into educational processes introduces significant constraints regarding data privacy and reliability, particularly in pedagogically vulnerable contexts like Turkish education as a heritage language. This study aims to systematically evaluate the robustness and pedagogical safety of locally deployable, offline LLMs within the context of Turkish heritage language education. To this end, a Turkish Anomaly Suite (TAS) consisting of 10 original edge-case scenarios was developed to assess models' capacities for epistemic resistance, logical consistency and pedagogical safety. Experiments conducted on 14 different models ranging from 270M to 32B parameters reveal that anomaly resistance is not solely dependent on model scale, and that sycophancy bias can pose pedagogical risks even in large-scale models. The findings indicate that reasoning-oriented models in the 8B–14B parameter range represent the most balanced segment in terms of cost–safety trade-off for language learners."
   links:
     arXiv: https://arxiv.org/abs/2603.09996
     Code: https://github.com/edibeselvi/SillyQuestions/
     Slides: https://kahramankostas.github.io/presentation/15.pdf
 
 - id: canci2026fallacy
-  title: Measuring Logical Reasoning in Turkish Offline Language Models via Fallacy Detection
+  title: "Measuring Logical Reasoning in a Turkish Offline Language Model via Fallacy Detection: A Case Study with Ministral-3-14B-Reasoning"
   authors: [İnanç Feridun Canci, Zeynep Gizem Emir Shahbazov, Edibe Yılmaz, Kahraman Kostas]
   venue: 6th International Artificial Intelligence and Data Science Congress (ICADA 2026)
   year: 2026
@@ -55,10 +67,34 @@
   origin: collab
   members: [kahraman]
   topics: [nlp]
+  date: 2026-04-20
+  pdf: /publications/Measuring-Logical-Reasoning-in-a-Turkish-Offline.pdf
+  abstract: "Logical fallacies are fundamental elements that cause the spread of disinformation and erroneous inferences within the digital information ecosystem. The ability of Large Language Models (LLMs) to detect these fallacies has become a critical benchmarking area for measuring the reasoning capacity of artificial intelligence. This study analyzes the performance of a specific local language model, Ministral-3-14B-Reasoning, in detecting and classifying Turkish fallacies using an approach that prioritizes data security. Within the scope of the study, an original Turkish dataset was developed consisting of more than 1000 examples, including five basic fallacy types (False Causality, Appeal to Authority, False Dilemma, Hasty Generalization, and Slippery Slope) and \"contrast pairs\" that are structurally similar to these fallacies but logically valid. Experimental results show that models exhibit limited reasoning in \"Blind\" scenarios where fallacy definitions are not provided (Accuracy: 0.611-0.640); however, when structured knowledge support is provided (Informed), success reaches 88.5% and the Cohen's Kappa value rises to a high level of 0.770. The findings demonstrate that local models have high potential in Turkish logical auditing processes and suggest that knowledge-augmented prompting can encourage System 2-like reasoning. As a single-model case study, findings provide a baseline for future multi-architecture comparisons."
   links:
-    PDF: https://www.researchgate.net/profile/Kahraman-Kostas/publication/401344591_Measuring_Logical_Reasoning_in_Turkish_Offline_Language_Models_via_Fallacy_Detection
+    ResearchGate: https://www.researchgate.net/profile/Kahraman-Kostas/publication/401344591_Measuring_Logical_Reasoning_in_Turkish_Offline_Language_Models_via_Fallacy_Detection
     Code: https://github.com/kahramankostas/TRfallacy/
     Slides: https://kahramankostas.github.io/presentation/40.pdf
+
+- id: canci2026ulkem
+  title: "Ülkem Yanımda Platformunun Öğrencilerin Söz Varlığı Gelişimine Etkisi: Veli Görüşleri"
+  authors: [İnanç Feridun Çancı, Yasin Kırıştıoğlu, Zeynep Gizem Şahbaz, Kahraman Koştaş]
+  venue: "Türkçe ve Dil Eğitiminde İyi Uygulamalar Konferansı (TTKB), İstanbul, ss. 317–326"
+  conference: Türkçe ve Dil Eğitiminde İyi Uygulamalar Konferansı
+  publisher: Talim ve Terbiye Kurulu Başkanlığı
+  firstpage: 317
+  lastpage: 326
+  year: 2026
+  date: "2026-05"
+  language: tr
+  type: conference
+  origin: collab
+  members: [kahraman]
+  topics: []
+  pdf: /publications/UlkemYanimdaSozVarligiVeliGorusleri2.pdf
+  links:
+    ResearchGate: https://www.researchgate.net/publication/419435989_Ulkem_Yanimda_Platformunun_Ogrencilerin_Soz_Varligi_Gelisimine_Etkisi_Veli_Gorusleri
+  abstract: "Küreselleşen dünyada, yurt dışında yaşayan Türk çocuklarının miras dili becerilerinin geliştirilmesi ve kültürel aidiyetlerinin sürdürülmesi giderek önem kazanan bir eğitim politikası hâline gelmiştir. Bu ihtiyaçtan doğan \"Ülkem Yanımda\" platformu, Millî Eğitim Bakanlığı Yükseköğretim ve Yurt Dışı Eğitim Genel Müdürlüğü koordinasyonunda, yurt dışındaki Türk çocuklarına yönelik çevrim içi Türkçe ve Türk kültürü dersleri sunmaktadır. Bu çalışmanın amacı 2023-2026 yılları arasında \"Ülkem Yanımda\" dijital eğitim platformuna katılan öğrencilerin velilerine uygulanan yıllık memnuniyet anketlerini analiz ederek platformun öğrencilerin Türkçe söz varlığını geliştirmedeki rolünü veli perspektifinden değerlendirmektir. Araştırma, nitel araştırma desenlerinden doküman analizi yöntemiyle yürütülmüştür. Araştırmanın veri kaynağını \"Ülkem Yanımda\" platformu kapsamında 2023-2024, 2024-2025 ve 2025-2026 eğitim öğretim yıllarında velilere uygulanan yıllık memnuniyet anketleri oluşturmaktadır. Anketlerde yer alan açık uçlu sorular ile derecelendirme ölçekli soruların yanıtları \"söz varlığı\" teması çerçevesinde incelenmiştir. Elde edilen nitel veriler içerik analizi tekniğiyle çözümlenmiş, veli görüşleri kodlanarak temalar oluşturulmuş ve bulgular yorumlanmıştır. Nicel veriler ise betimsel istatistiklerle özetlenmiş ve nitel bulguları desteklemek amacıyla tablolaştırılmıştır. Araştırmanın platformda kullanılan öğretim materyallerinin, etkinliklerin ve yöntemlerin söz varlığını zenginleştirmedeki etkililiğini göstermesi ve benzer uzaktan eğitim projelerine veri kaynağı oluşturması beklenmektedir."
+  keywords: [ülkem yanımda, söz varlığı, veli görüşleri, Türkçe öğretimi, yurt dışındaki Türk çocukları]
 
 - id: kostas2026nanocarriers
   title: Smart Nanocarriers and AI-Driven Release Systems for Targeted Antibiotic Delivery
