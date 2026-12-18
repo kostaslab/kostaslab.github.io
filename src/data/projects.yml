@@ -30,7 +30,7 @@
   kind: software
   origin: lab
   members: [rabia, kahraman]
-  text: {en: "Unsupervised floor separation from WiFi trajectories with Node2Vec embeddings and clustering.", tr: "Node2Vec gömmeleri ve kümeleme ile WiFi yörüngelerinden denetimsiz kat ayrımı (IPIN 2025)."}
+  text: {en: "Unsupervised floor separation from WiFi trajectories with Node2Vec embeddings and clustering.", tr: "Node2Vec gömmeleri ve kümeleme ile WiFi yörüngelerinden denetimsiz kat ayrımı."}
   links: {Code: "https://github.com/kahramankostas/IPIN2025", Paper: "https://arxiv.org/abs/2505.08088"}
 - name: TRfallacy
   kind: software

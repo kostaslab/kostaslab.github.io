@@ -21,8 +21,8 @@
 - topic: positioning
   title: {en: "Indoor positioning", tr: "İç mekân konumlandırma"}
   text:
-    en: "Locating people and devices where GPS fails, using only WiFi signals. Started with WiFi distance estimation alongside Huawei UK's indoor positioning team (IPIN 2022) and continued with the founders' graph-based floor separation (IPIN 2025)."
-    tr: "GPS'in çalışmadığı yerlerde yalnızca WiFi sinyalleriyle kişi ve cihaz konumlandırma. Huawei UK iç mekân konumlandırma ekibiyle WiFi mesafe kestirimi (IPIN 2022) ile başladı; kurucuların graf tabanlı kat ayrımı çalışmasıyla (IPIN 2025) sürdü."
+    en: "Locating people and devices where GPS fails, using only WiFi signals. Started with WiFi distance estimation alongside Huawei UK's indoor positioning team (IPIN 2022) and continued with the founders' graph-based floor separation."
+    tr: "GPS'in çalışmadığı yerlerde yalnızca WiFi sinyalleriyle kişi ve cihaz konumlandırma. Huawei UK iç mekân konumlandırma ekibiyle WiFi mesafe kestirimi (IPIN 2022) ile başladı; kurucuların graf tabanlı kat ayrımı çalışmasıyla sürdü."
   keywords: {en: [WiFi fingerprinting, graph embeddings, floor detection], tr: [WiFi parmak izi, graf gömmeleri, kat tespiti]}
 - topic: materials
   title: {en: "AI for materials and nanobiotechnology", tr: "Malzeme ve nanobiyoteknoloji için yapay zekâ"}

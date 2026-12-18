@@ -16,9 +16,6 @@
 - date: "2025-07"
   text: {en: "IoTGeM, from Kahraman's PhD research at Heriot-Watt University with Mike Just and Michael A. Lones, accepted in Computer Networks (Q1).", tr: "Kahraman'ın Heriot-Watt Üniversitesi'nde Mike Just ve Michael A. Lones ile yürüttüğü doktora araştırmasından çıkan IoTGeM, Computer Networks dergisinde kabul edildi (Q1)."}
   link: "https://doi.org/10.1016/j.comnet.2025.111550"
-- date: "2025-06"
-  text: {en: "Rabia and Kahraman's paper on graph-based floor separation accepted at IPIN 2025.", tr: "Rabia ve Kahraman'ın graf tabanlı kat ayrımı bildirisi IPIN 2025'te kabul edildi."}
-  link: "https://arxiv.org/abs/2505.08088"
 - date: "2025-01"
   text: {en: "“Individual Packet Features are a Risk to Model Generalisation”, by Kahraman, Mike Just and Michael A. Lones (Heriot-Watt University), accepted in IEEE Networking Letters.", tr: "Kahraman, Mike Just ve Michael A. Lones'un (Heriot-Watt Üniversitesi) “Individual Packet Features are a Risk to Model Generalisation” makalesi IEEE Networking Letters'ta kabul edildi."}
   link: "https://ieeexplore.ieee.org/abstract/document/10824899"
